@@ -1,0 +1,277 @@
+# Smart Meter Data Visualization App
+
+A React Native + TypeScript application that visualizes electricity consumption data for **August 2025** using interactive time-series charts.
+
+This project was built as part of a Front-End Developer technical assessment.
+
+---
+
+## 🚀 Overview
+
+The application processes hourly electricity consumption readings and provides:
+
+- 📊 Interactive time-series visualization
+- 🔁 Toggle between Hourly and Daily views
+- 📈 Statistical summaries (Total, Average, Min, Max)
+- 🧠 Automatic interpolation of missing data (17th–20th August)
+- 👀 Toggle between Original and Interpolated datasets
+- 🎨 Clean pastel-themed responsive UI
+
+---
+
+## 🏗 Architecture
+
+The project follows a modular and scalable structure:
+
+```
+src/
+ ├── components/
+ │    ├── ChartView.tsx
+ │    ├── ViewToggle.tsx
+ │    └── InterpolationToggle.tsx
+ │
+ ├── hooks/
+ │    └── useMeterData.ts
+ │
+ ├── utils/
+ │    ├── aggregation.ts
+ │    ├── interpolation.ts
+ │    └── statistics.ts
+ │
+ ├── types/
+ │    └── meter.types.ts
+ │
+ └── data/
+      └── demo_data.json
+```
+
+### Key Architectural Decisions
+
+- **Custom Hook (`useMeterData`)**
+  - Handles data normalization
+  - Performs aggregation (hourly/daily)
+  - Applies interpolation
+  - Calculates statistics
+  - Keeps UI components clean
+
+- **Separation of Concerns**
+  - Aggregation logic separated from interpolation
+  - Statistics logic isolated
+  - Presentation layer fully independent
+
+- **TypeScript-first design**
+  - Strongly typed ViewMode and InterpolationMode
+  - Strict data models for safety and clarity
+
+---
+
+## 📦 Data Structure
+
+Each reading contains:
+
+```json
+{
+  "dP1": 11.42,
+  "timestampISO": {
+    "$date": "2025-08-01T00:37:52.795Z"
+  }
+}
+```
+
+### Important Notes
+
+- Data spans **August 2025**
+- Missing data on:
+  - 17th
+  - 18th
+  - 19th
+  - 20th
+
+These gaps are programmatically handled via interpolation.
+
+---
+
+## 📊 Features
+
+### 1️⃣ Data Aggregation
+
+Two viewing modes:
+
+| Mode     | Description |
+|----------|------------|
+| Hourly   | Selected day broken into 24 hours |
+| Daily    | Entire month aggregated by day |
+
+---
+
+### 2️⃣ Statistical Summary
+
+Displayed below the chart:
+
+- Total Consumption
+- Average Consumption
+- Minimum Value
+- Maximum Value
+
+All stats dynamically update based on:
+- View mode
+- Interpolation mode
+
+---
+
+### 3️⃣ Data Gap Handling
+
+Missing days are filled using **Linear Interpolation**:
+
+- Detect missing timestamps
+- Generate expected hourly intervals
+- Fill values using linear progression between known points
+
+User can toggle:
+
+- Original Data
+- Interpolated Data
+
+This allows visual comparison of impact.
+
+---
+
+### 4️⃣ UI/UX Design
+
+- Pastel green theme for clarity and readability
+- Card-based layout
+- Responsive design
+- Horizontal chart scroll for large datasets
+- Dynamic axis scaling to prevent label overlap
+
+---
+
+## 📚 Libraries Used
+
+### 1. react-native-chart-kit
+Used for rendering line charts.
+
+Reason:
+- Lightweight
+- SVG-based rendering
+- Easy customization
+- Good fit for time-series data
+
+---
+
+### 2. react-native-svg
+Required dependency for chart rendering.
+
+---
+
+### 3. TypeScript
+Ensures:
+- Strict typing
+- Better maintainability
+- Fewer runtime errors
+
+---
+
+## 🧠 Interpolation Strategy
+
+Linear interpolation was chosen because:
+
+- It is simple and predictable
+- Suitable for time-series consumption data
+- Easy to explain and maintain
+- Provides smooth visual continuity
+
+Future improvements could include:
+- Polynomial interpolation
+- Moving averages
+- Machine learning prediction
+
+---
+
+## 🧮 State Management
+
+State is managed locally using React Hooks:
+
+- `viewMode`
+- `interpolationMode`
+- `selectedDate`
+
+All data processing is centralized inside `useMeterData`.
+
+No external state libraries were used as the scope does not require global state.
+
+---
+
+## 🧪 Edge Case Handling
+
+- Handles missing timestamps
+- Prevents label overlap using dynamic scaling
+- Scrollable chart for dense datasets
+- Handles empty or malformed datasets gracefully
+- Strict TypeScript validation prevents invalid modes
+
+---
+
+## 🛠 How To Run
+
+1. Install dependencies
+
+```bash
+npm install
+```
+
+2. Start the app
+
+```bash
+npx expo start
+```
+
+---
+
+## 📌 Assumptions
+
+- Data is in UTC
+- Month is fixed to August 2025
+- Consumption values are numeric and non-negative
+
+---
+
+## 💡 Future Improvements
+
+- Tooltip on tap
+- Animated transitions between views
+- Dark mode
+- Export to CSV
+- Advanced interpolation models
+- Zoom & pan functionality
+
+---
+
+## 🎯 Evaluation Criteria Mapping
+
+| Requirement | Implementation |
+|------------|---------------|
+| Data Aggregation | Custom aggregation utilities |
+| Statistical Summary | Dedicated statistics utility |
+| Missing Data Handling | Linear interpolation module |
+| UI & Responsiveness | Scrollable, scaled chart |
+| Code Quality | Modular, typed, clean architecture |
+| Edge Cases | Dynamic scaling, missing data handling |
+
+---
+
+## 🏁 Final Notes
+
+This application emphasizes:
+
+- Clean architecture
+- Type safety
+- Practical problem-solving
+- User experience clarity
+- Maintainable and scalable design
+
+All interpolation and aggregation logic was implemented manually to demonstrate understanding of time-series data processing.
+
+---
+
+Thank you for reviewing this submission.
